@@ -714,3 +714,27 @@ kbd.key {
   .signup.reckoning .body { margin-bottom: 0; }
   .signup.reckoning .act { padding-top: 40px; }
 }
+
+/* ── Treasury mod controls (quick add & custom coin input, mobile-friendly) ── */
+.panel .treasury-mod { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #e3e6df; display: flex; flex-direction: column; gap: 6px; }
+.panel .treasury-mod-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.panel .treasury-mod-row .frame {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  padding: 6px 4px; min-height: 36px; font-size: 12px; font-weight: 700;
+}
+.panel .treasury-mod-custom { display: flex; align-items: stretch; gap: 6px; }
+.panel .treasury-mod-custom input {
+  flex: 1; min-width: 0; box-sizing: border-box; padding: 6px 9px; min-height: 36px;
+  font: inherit; font-size: 14px; color: #3d4943; background: #fbfcf9;
+  border: 1px solid #c9cec4; border-radius: 5px; outline: none;
+  -webkit-user-select: text; user-select: text;
+}
+.panel .treasury-mod-custom input:focus { border-color: #3d4943; box-shadow: 0 0 0 1px #3d4943; }
+.panel .treasury-mod-custom .frame {
+  min-width: 40px; min-height: 36px; padding: 6px 10px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+@media (max-width: 760px), (max-height: 500px), (pointer: coarse) {
+  .panel .treasury-mod-custom input { font-size: 16px; min-height: 40px; }
+  .panel .treasury-mod-row .frame, .panel .treasury-mod-custom .frame { min-height: 40px; }
+}
