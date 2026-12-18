@@ -84,7 +84,55 @@ export const townPanel = (parts: PanelParts, history: TownHistory) => {
   const net = row(treasury, said.treasury.net, "coins")
   net.classList.add("total")
   const coinLine = el("div", "spark")
-  treasury.append(coinLine)
+  const treasuryMod = el("div", "treasury-mod")
+  const quickRow = el("div", "treasury-mod-row")
+  for (const [amount, label] of [[1_000, "+1k"], [10_000, "+10k"], [100_000, "+100k"]] as const) {
+    const btn = el("button", "frame")
+    btn.type = "button"
+    btn.title = `+${amount.toLocaleString("en-US")}`
+    btn.innerHTML = `${icon("coins", 14)}<span>${label}</span>`
+    btn.onclick = () => parts.send({ type: "treasury", delta: amount })
+    quickRow.append(btn)
+  }
+  const customRow = el("div", "treasury-mod-custom")
+  const amountInput = document.createElement("input")
+  amountInput.type = "number"
+  amountInput.inputMode = "numeric"
+  amountInput.min = "0"
+  amountInput.max = "999999999"
+  amountInput.step = "100"
+  amountInput.placeholder = "5000"
+  amountInput.setAttribute("aria-label", t.page.common.coins)
+  amountInput.addEventListener("keydown", (event) => {
+    event.stopPropagation()
+    if (event.key === "Enter") {
+      event.preventDefault()
+      addBtn.click()
+    }
+  })
+  const readAmount = (): number | null => {
+    const raw = amountInput.value.trim()
+    if (!raw) return null
+    const value = Math.trunc(Number(raw))
+    return Number.isFinite(value) && value >= 0 ? value : null
+  }
+  const addBtn = el("button", "frame", "+")
+  addBtn.type = "button"
+  addBtn.title = "+coins"
+  addBtn.onclick = () => {
+    const value = readAmount()
+    if (value !== null) parts.send({ type: "treasury", delta: value })
+  }
+  const setBtn = el("button", "frame", "=")
+  setBtn.type = "button"
+  setBtn.title = "=coins"
+  setBtn.onclick = () => {
+    const value = readAmount()
+    if (value !== null) parts.send({ type: "treasury", set: value })
+  }
+  customRow.append(amountInput, addBtn, setBtn)
+  treasuryMod.append(quickRow, customRow)
+  treasury.append(coinLine, treasuryMod)
   panel.append(treasury)
 
   const levers = section(t, said.taxes.title, "taxes", said.taxes.help)
