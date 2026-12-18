@@ -469,6 +469,15 @@ export const ApplyEdits = Game.System(
         case "reserve":
           resources.policy.update((p) => ({ ...p, reserve: Math.max(0, Math.min(RESERVE_MAX, Math.round(edit.amount))) }))
           break
+        case "treasury": {
+          const MAX_COINS = 999_999_999
+          if (typeof edit.set === "number" && Number.isFinite(edit.set)) {
+            coins = Math.max(0, Math.min(MAX_COINS, Math.trunc(edit.set)))
+          } else if (typeof edit.delta === "number" && Number.isFinite(edit.delta)) {
+            coins = Math.max(0, Math.min(MAX_COINS, coins + Math.trunc(edit.delta)))
+          }
+          break
+        }
         case "newTown": {
           for (const { batch, i } of rows) commands.despawn(batch.entities[i]!)
           for (const drop of queuedHere.values()) drop()
