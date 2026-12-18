@@ -40,11 +40,13 @@ export type Edit =
   | { readonly type: "guide"; readonly done: ReadonlyArray<string> }
   /** Turns the mayor's guide off, or back on. */
   | { readonly type: "guideOff"; readonly off: boolean }
+  /** Mod: adjusts the treasury directly (adds `delta` coins, or sets it to `set`). */
+  | { readonly type: "treasury"; readonly delta?: number; readonly set?: number }
 
 export type TradeMode = "sell" | "buy" | "none"
 
 /** Edits that only keep the guide's books: they never need a step of time (see `settle`). */
-export const bookkeeping = (edit: Edit) => edit.type === "guide" || edit.type === "guideOff"
+export const bookkeeping = (edit: Edit) => edit.type === "guide" || edit.type === "guideOff" || edit.type === "treasury"
 
 /** Edits waiting for the next step: pushed by the page and the view, taken by the simulation's `Edits` service. */
 export const editQueue = () => {
