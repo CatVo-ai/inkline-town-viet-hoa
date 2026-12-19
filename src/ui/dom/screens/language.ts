@@ -70,6 +70,7 @@ export const createLanguage = (t: Catalog, choose: (locale: Locale) => string | 
   menu.addEventListener("keydown", (event) => {
     if (event.key !== "Escape" || !opener) return
     event.preventDefault()
+    event.stopPropagation()
     close()
   })
   // A press anywhere but the menu and its button puts it away; the button's own press is its to answer.

@@ -18,7 +18,7 @@ import { verdictOf } from "./share-card.ts"
 
 export const createReckoning = (t: Catalog, ui: Interaction, stats: () => Stats | null, send: (edit: Edit) => void, controls: Pick<Controls, "openCharter" | "openShare">) => {
   const said = t.page.reckoning
-  const reckoning = modal(el("div", "dialog"))
+  const reckoning = modal(el("div", "dialog"), () => showReckoning(false))
   const result = el("button", "result", "")
   result.onclick = () => showReckoning(true)
   /** Lines of residents, coins, and approval over the term, on the term's own time axis. */
@@ -55,7 +55,9 @@ export const createReckoning = (t: Catalog, ui: Interaction, stats: () => Stats 
   const showReckoning = (open: boolean) => {
     reckoningOpen = open
     const s = stats()
-    reckoning.classList.toggle("open", open && s !== null && s.fate.state !== "playing")
+    const visible = open && s !== null && s.fate.state !== "playing"
+    reckoning.classList.toggle("open", visible)
+    if (visible) reckoning.querySelector<HTMLElement>(".sheet")?.focus()
   }
   const syncReckoning = (s: Stats) => {
     const over = s.fate.state !== "playing"

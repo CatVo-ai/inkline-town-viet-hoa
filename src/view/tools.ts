@@ -21,7 +21,7 @@ export interface Command {
 }
 
 export const commands = {
-  select: { icon: "select", key: "S", action: { tool: "select" } },
+  select: { icon: "select", key: "V", action: { tool: "select" } },
   road: { icon: "road", key: "R", action: { tool: "road" } },
   pave: { icon: "pave", key: "P", action: { tool: "pave" } },
   homes: { icon: "homes", key: "H", action: { tool: "home" } },
@@ -44,10 +44,10 @@ export interface MapView {
 
 /** The map views, in order: the list and the "[view:…]" chips both come from here. */
 export const mapViews = {
-  appeal: { icon: "appeal", key: "D" },
-  workers: { icon: "workers", key: "W" },
+  appeal: { icon: "appeal", key: "G" },
+  workers: { icon: "workers", key: "J" },
   fire: { icon: "fire", key: "F" },
-  health: { icon: "health", key: "A" },
+  health: { icon: "health", key: "M" },
   order: { icon: "order", key: "O" },
   condition: { icon: "condition", key: "C" }
 } as const satisfies Record<Exclude<View, "none">, MapView>

@@ -37,7 +37,10 @@ export const createCharter = (
   controls: Pick<Controls, "toast" | "showReckoning" | "choose" | "setSpeed">
 ) => {
   const said = t.page.charter
-  const dialog = modal(el("div", "dialog"))
+  let canCancel = false
+  const dialog = modal(el("div", "dialog"), () => {
+    if (canCancel) closeCharter()
+  })
   const choice: { -readonly [K in keyof CharterValue]: CharterValue[K] } = defaultCharter((Date.now() & 0x7fffffff) >>> 0)
   /** The land a charter would found, drawn small: a dot a cell. */
   const drawLand = (canvas: HTMLCanvasElement) => {
@@ -69,6 +72,7 @@ export const createCharter = (
     return land
   }
   const openCharter = (cancellable: boolean) => {
+    canCancel = cancellable
     ui.founding = true
     dialog.replaceChildren()
     const card = sheet("wide")
@@ -218,6 +222,7 @@ export const createCharter = (
     card.append(body, actions, createCreditLine(t, languageButton()))
     dialog.append(card)
     dialog.classList.add("open")
+    card.focus()
   }
   const closeCharter = () => {
     ui.founding = false

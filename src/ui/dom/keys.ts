@@ -51,11 +51,12 @@ export const bindKeys = (
       if (actions.speed2.pressed) controls.setSpeed(2)
       if (actions.speed4.pressed) controls.setSpeed(4)
       if (actions.escape.pressed) {
-        // A stroke being drawn or held is dropped first; the tool stays.
+        // Drop a stroke first, then close any open window/panel/tool/map view.
         if (ui.dragFrom) cancelStroke()
-        else if (ui.tool !== "select") controls.choose("select")
         else if (ui.menu) ui.menu = null
-        else ui.selected = null
+        else if (ui.selected !== null) ui.selected = null
+        else if (ui.tool !== "select") controls.choose("select")
+        else if (ui.view !== "none") controls.setView("none")
         controls.refreshTools()
       }
       for (const [letter, act] of letters) if (typed[letter]?.pressed) act()

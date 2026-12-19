@@ -247,7 +247,14 @@ export const createDomUi = <Camera>(
     {
       // The sheets over the map are modal (`modal` in kit/dom.ts) and the language menu answers its own Esc, so
       // the game hears Esc only with none of them open: it puts the sign-up's card away, and does nothing else.
-      escape: () => springCard.escape(),
+      escape: () => {
+        if (springCard.escape() === true) return true
+        if (folds.fold() !== null) {
+          folds.setFold(null)
+          return true
+        }
+        return false
+      },
       blocked: () => ui.founding || reckoning.isOpen() || confirm.open() || share.isOpen() || language.isOpen() || visit.visiting()
     },
     map.cancelStroke,

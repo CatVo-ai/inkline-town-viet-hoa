@@ -60,12 +60,12 @@ export class MapInput {
   private touch = false
   readonly controls: HTMLElement
   private abort = new AbortController()
-  /** The camera's keys: the arrows pan, Q and E turn, + and - zoom, Home recentres (read once a frame, see `frame`). */
+  /** The camera's keys: WASD and arrows pan, Q and E turn, + and - zoom, Home recentres (read once a frame, see `frame`). */
   private keys = Keyboard.actions(window, {
-    panLeft: ["ArrowLeft"],
-    panRight: ["ArrowRight"],
-    panUp: ["ArrowUp"],
-    panDown: ["ArrowDown"],
+    panLeft: ["ArrowLeft", "a"],
+    panRight: ["ArrowRight", "d"],
+    panUp: ["ArrowUp", "w"],
+    panDown: ["ArrowDown", "s"],
     turnLeft: ["q"],
     turnRight: ["e"],
     home: ["Home"],
