@@ -56,7 +56,13 @@ const start = async () => {
   const t = words.current
   // The loading card is in the page's own HTML, in English: from here on it is in the language chosen.
   document.querySelector("#loading span")?.replaceChildren(t.page.loading)
-  let persistence: Persistence<CameraView> = { save: () => t.page.save.notReady, load: () => ({ loaded: false, said: t.page.save.notReady }), shareFile: () => "" }
+  let persistence: Persistence<CameraView> = {
+    save: () => t.page.save.notReady,
+    load: () => ({ loaded: false, said: t.page.save.notReady }),
+    exportFile: () => ({ ok: false, said: t.page.save.notReady }),
+    importFile: () => ({ loaded: false, said: t.page.save.notReady }),
+    shareFile: () => ""
+  }
   // A shared town's link (`/t/<id>`): fetch it while the page starts, and load it once the town is up.
   const shared = sharedId(location.pathname)
   let arriving: string | null = null
@@ -209,6 +215,22 @@ const start = async () => {
       const loaded = run(loadLatest)
       if (loaded._tag === "Failure") return { loaded: false, said: say(t.page.save.trouble, describe(loaded.failure)) }
       return { loaded: true, said: loaded.success.slot === "auto" ? t.page.save.loadedAuto(titleOf(loaded.success)) : t.page.save.loaded(titleOf(loaded.success)) }
+    },
+    exportFile: () => {
+      const file = run(fileOf("manual"))
+      if (file._tag === "Failure") return { ok: false, said: say(t.page.save.trouble, describe(file.failure)) }
+      const about = aboutTown()
+      const name = about ? `inkline-town-y${about.year}-${about.minutes}m.json` : "inkline-town-save.json"
+      return { ok: true, name, content: JSON.stringify({ ...file.success, camera: stage.view() }), said: t.page.save.exported(name) }
+    },
+    importFile: (text) => {
+      const loaded = run(loadText(text))
+      if (loaded._tag === "Failure") return { loaded: false, said: say(t.page.save.trouble, describe(loaded.failure)) }
+      const camera = (JSON.parse(text) as { camera?: CameraView }).camera
+      if (camera) stage.setView(camera)
+      else stage.resetCamera()
+      run(save("manual"))
+      return { loaded: true, said: t.page.save.loaded(titleOf(loaded.success)) }
     },
     shareFile: (camera) => {
       const file = run(fileOf("manual"))

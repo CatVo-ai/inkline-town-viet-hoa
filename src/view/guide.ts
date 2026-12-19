@@ -61,12 +61,15 @@ export const guideOf = (frame: Frame, ui: Interaction, send: (edit: Edit) => voi
   if (pending.off === saved.off) pending.off = null
   const guide = { done: [...saved.done, ...pending.done], off: pending.off ?? saved.off }
   const put = new Set(guide.done)
-  /** A road within two cells of water: reckoned only until the guide's road step is put away. */
+  /** A road within three cells of water or open sea: reckoned only until the guide's road step is put away. */
   const roadNearWater = () => {
     for (let y = 0; y < GRID; y++) {
       for (let x = 0; x < GRID; x++) {
         if (useAt(grid, x, y) !== "road") continue
-        for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) if (useAt(grid, x + dx, y + dy) === "water") return true
+        for (let dy = -3; dy <= 3; dy++) for (let dx = -3; dx <= 3; dx++) {
+          const use = useAt(grid, x + dx, y + dy)
+          if (use === "water" || use === "void") return true
+        }
       }
     }
     return false

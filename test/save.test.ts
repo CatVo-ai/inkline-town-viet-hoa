@@ -11,7 +11,7 @@ import { test } from "node:test"
 import { Effect } from "effect"
 
 import { en, say } from "../src/i18n/index.ts"
-import { describe, load, loadLatest, loadText, memoryStorage, read, save, SAVE_FORMAT, SAVE_VERSION, Storage, World, type LoadError } from "../src/platform/save.ts"
+import { describe, fileOf, load, loadLatest, loadText, memoryStorage, read, save, SAVE_FORMAT, SAVE_VERSION, Storage, World, type LoadError } from "../src/platform/save.ts"
 import { headless, type Headless } from "../src/game/headless.ts"
 
 const worldOf = (town: Headless): World["Service"] => ({
@@ -171,7 +171,7 @@ test("a save the game wrote on Ritmo 0.23 (save version 12, snapshot format 3) l
   assert.deepEqual(world, file.world, "the loaded world is the saved world, every entity, relation and resource")
   assert.equal(fingerprint(town.snapshot()), "a67ccf6bfa339be4f7b870b2430cfe04bb1e76de")
   town.run(30)
-  assert.equal(fingerprint(town.snapshot()), "ee7b33618621c20108e482b6f96ef7c7686c3b84")
+  assert.equal(fingerprint(town.snapshot()), "2f3b0ba0cb2120109fb035d218d433e98dede4a4")
 })
 
 test("a save from before files had envelopes still loads", () => {
@@ -320,4 +320,21 @@ test("a town saved when the chronicle was prose keeps its lines as they were wri
     assert.equal(loaded["Town/Fate"].reason, reason)
     assert.deepEqual(loaded["Town/Chronicle"].lines, lines.map(({ text, ...line }) => ({ ...line, event: { _tag: "legacy", text } })))
   }
+})
+
+test("an exported save file with camera metadata imports cleanly into a fresh town", () => {
+  const source = setup()
+  source.town.run(15)
+  const packed = source.run(fileOf("manual"))
+  assert.equal(packed._tag, "Success")
+  const text = JSON.stringify({ ...(packed as { success: object }).success, camera: { x: 10, y: 12, zoom: 1.4, heading: 0.5, elevation: 0.7 } })
+
+  const fresh = setup()
+  const imported = Effect.runSync(Effect.result(loadText(text).pipe(Effect.provideService(World, worldOf(fresh.town)))))
+  assert.equal(imported._tag, "Success")
+  assert.equal(fingerprint(fresh.town.snapshot()), fingerprint(source.town.snapshot()))
+
+  const broken = Effect.runSync(Effect.result(loadText("{not json").pipe(Effect.provideService(World, worldOf(fresh.town)))))
+  assert.equal(broken._tag, "Failure")
+  assert.equal((broken as { failure: { _tag: string } }).failure._tag, "Unreadable")
 })

@@ -93,10 +93,13 @@ export const page = {
     language: { label: "ngôn ngữ", tip: "Chọn ngôn ngữ hiển thị cho thị trấn" },
     save: { label: "lưu", tip: "Lưu thị trấn trong trình duyệt này (cũng tự động lưu mỗi hai phút)" },
     load: { label: "tải", tip: "Tải bản lưu mới nhất: bản lưu tay hoặc bản tự động lưu, tùy bản nào mới hơn" },
+    exportFile: { label: "xuất file", tip: "Tải thị trấn về máy dưới dạng tệp lưu (.json) để mang sang máy khác" },
+    importFile: { label: "nhập file", tip: "Nạp thị trấn từ tệp lưu (.json) trên máy bạn" },
     newTown: { label: "thị trấn mới", tip: "Lập thị trấn mới trên vùng đất mới" },
     recentre: { label: "về giữa", tip: "Quay lại góc nhìn và vị trí trung tâm ban đầu" },
     leave: {
       load: leave("tải bản lưu mới nhất?", "Thị trấn hiện tại sẽ bị thay thế bởi bản lưu mới nhất (lưu tay hoặc tự động lưu).", "Lưu rồi tải", "Tải không cần lưu"),
+      importFile: leave("nhập tệp lưu?", "Thị trấn hiện tại sẽ bị thay thế bởi tệp lưu bạn chọn.", "Lưu rồi nhập", "Nhập không cần lưu"),
       newTown: leave("lập thị trấn mới?", "Thị trấn hiện tại sẽ mất vĩnh viễn nếu không lưu lại trước.", "Lưu rồi chọn đất mới", "Chọn đất mới không lưu"),
       stay: "Chơi tiếp"
     }
@@ -417,7 +420,9 @@ export const page = {
     ore: (n: number): string => `${n} quặng`,
     start: "Bắt đầu mới",
     resume: "Tiếp tục bản lưu",
-    resumeTitle: (title: string, saved: string | null): string => `Chơi tiếp thị trấn đã lưu trong trình duyệt này: ${title}${saved === null ? "" : `, lưu ${saved}`}`
+    resumeTitle: (title: string, saved: string | null): string => `Chơi tiếp thị trấn đã lưu trong trình duyệt này: ${title}${saved === null ? "" : `, lưu ${saved}`}`,
+    importFile: "Nhập tệp lưu",
+    importFileTitle: "Nạp thị trấn từ tệp lưu (.json) trên máy bạn"
   },
   reckoning: {
     lost: "thất bại nhiệm kỳ · xem chi tiết",
@@ -491,6 +496,7 @@ export const page = {
   save: {
     notReady: "Chưa sẵn sàng",
     saved: "Đã lưu",
+    exported: (name: string): string => `Đã xuất tệp ${name}`,
     title: (c: { readonly size: SizeId; readonly land: LandId; readonly year: number; readonly minutes: number }): string =>
       `đất ${sizes[c.size]}, ${lands[c.land].name} · năm ${c.year} · phút ${c.minutes}`,
     untitled: "một thị trấn",

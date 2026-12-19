@@ -119,10 +119,13 @@ export const page = {
     language: { label: "language", tip: "Choose the language the town is read in" },
     save: { label: "save", tip: "Save the town in this browser (it also autosaves every two minutes)" },
     load: { label: "load", tip: "Load the latest save: yours or the autosave, whichever is newer" },
+    exportFile: { label: "export", tip: "Download the town as a save file to move to another device" },
+    importFile: { label: "import", tip: "Load a town from a save file on your device" },
     newTown: { label: "new town", tip: "Found a new town on new land" },
     recentre: { label: "recentre", tip: "Back to the original angle and centre" },
     leave: {
       load: leave("load the latest save?", "The town as it is now is replaced by the latest save (yours or the autosave).", "Save, then load", "Load without saving"),
+      importFile: leave("import a save file?", "The town as it is now is replaced by the save file you choose.", "Save, then import", "Import without saving"),
       newTown: leave("found a new town?", "This town is left behind for good unless it is saved first.", "Save, then choose new land", "Choose new land without saving"),
       stay: "Keep playing"
     }
@@ -483,7 +486,9 @@ export const page = {
     start: "Start new",
     resume: "Continue saved",
     /** The town saved in this browser, by its title, and (when known) how long ago it was saved. */
-    resumeTitle: (title: string, saved: string | null): string => `Carry on with the town saved in this browser: ${title}${saved === null ? "" : `, saved ${saved}`}`
+    resumeTitle: (title: string, saved: string | null): string => `Carry on with the town saved in this browser: ${title}${saved === null ? "" : `, saved ${saved}`}`,
+    importFile: "Import save",
+    importFileTitle: "Load a town from a .json save file on your device"
   },
   /** The end of the term. */
   reckoning: {
@@ -567,6 +572,7 @@ export const page = {
   save: {
     notReady: "Not ready",
     saved: "Saved",
+    exported: (name: string): string => `Exported ${name}`,
     /** A save's title, as it is listed: "medium, fair land · year 2 · 23 min in". */
     title: (c: { readonly size: SizeId; readonly land: LandId; readonly year: number; readonly minutes: number }): string =>
       `${sizes[c.size]}, ${lands[c.land].name} land · year ${c.year} · ${c.minutes} min in`,

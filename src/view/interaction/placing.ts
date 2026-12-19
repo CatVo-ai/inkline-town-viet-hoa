@@ -29,6 +29,11 @@ export const placeProblem = (frame: Frame, kind: Kind, tile: TileLike): PlacePro
           const t = data.tile
           return data.rock.ore === (source === "ore") && reachCells.some((c) => c.x >= t.x && c.x < t.x + t.size && c.y >= t.y && c.y < t.y + t.size)
         })
-      : reachCells.some((c) => useAt(grid, c.x, c.y) === source)
+      : source === "water"
+        ? reachCells.some((c) => {
+            const use = useAt(grid, c.x, c.y)
+            return use === "water" || use === "void"
+          })
+        : reachCells.some((c) => useAt(grid, c.x, c.y) === source)
   return found ? null : { _tag: "nothingNear", source, radius: kind.gathers!.radius }
 }

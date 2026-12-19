@@ -83,6 +83,27 @@ test("fisheries sharing one stretch of water share its catch", () => {
   assert(made[0]! + made[1]! <= most, `two fisheries on one cell of water caught ${made.join(" + ")}; the water gives ${most} a minute`)
 })
 
+test("a fishery within three cells of the open sea catches continuously without resting", () => {
+  const base = district("sea-fishery", [1, 1], ["fishery"], false, rules)
+  const [f] = base.buildings.filter((x) => x.kind === "fishery")
+  // Carve a single open-sea cell exactly 3 cells away from the fishery's edge.
+  const sea = { x: f!.tile.x, y: f!.tile.y + f!.tile.size + 2 }
+  const scenario = { ...base, homes: base.homes.map((h) => ({ ...h, food: 10_000_000 })), land: [] }
+  const town = fixture(scenario, rules)
+  town.change((snap) => {
+    const land = snap.resources["Town/Land"] as { mask: string; cells: number }
+    const k = sea.y * 64 + sea.x
+    land.mask = `${land.mask.slice(0, k)}0${land.mask.slice(k + 1)}`
+    land.cells -= 1
+  })
+  for (let s = 0; s < 30; s++) {
+    town.change((snap) => { component(snap, f!.id, "Town/Inventory").stock.fish = 0 })
+    town.run(1)
+  }
+  const made = component(town.snapshot(), f!.id, "Town/Recipe").made as number
+  assert(made >= 5, `expected continuous sea fishing within 3 cells, got ${made} catches in 30 s`)
+})
+
 // ── Homes ─────────────────────────────────────────────────────────────────
 
 /** Minutes of what it adds that laying a home, or raising it a tier, should cost at least. */

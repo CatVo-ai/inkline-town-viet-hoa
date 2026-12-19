@@ -29,6 +29,7 @@ export const createCharter = (
   ui: Interaction,
   send: (edit: Edit) => void,
   load: () => { readonly loaded: boolean; readonly said: string },
+  importFile: (text: string) => { readonly loaded: boolean; readonly said: string },
   history: TownHistory,
   savedTown: { readonly title: string; readonly savedAt: number } | null,
   founded: () => void,
@@ -193,6 +194,22 @@ export const createCharter = (
       resume.onclick = () => void carryOn()
       actions.append(resume)
     }
+    if (!cancellable) {
+      const pickImport = el("button", "frame", said.importFile)
+      pickImport.title = said.importFileTitle
+      pickImport.onclick = () => {
+        const input = document.createElement("input")
+        input.type = "file"
+        input.accept = ".json,application/json"
+        input.onchange = () => {
+          const file = input.files?.[0]
+          if (!file) return
+          void file.text().then((text) => void openLoaded(importFile(text)))
+        }
+        input.click()
+      }
+      actions.append(pickImport)
+    }
     if (cancellable) {
       const cancel = el("button", "frame", t.page.common.cancel)
       cancel.onclick = () => closeCharter()
@@ -206,9 +223,8 @@ export const createCharter = (
     ui.founding = false
     dialog.classList.remove("open")
   }
-  /** Carries on with the town saved last instead of founding one: says how the load went, and whether there is a town to play. */
-  const carryOn = (): boolean => {
-    const result = load()
+  /** Enters a loaded town from the charter dialog: says how the load went, and whether there is a town to play. */
+  const openLoaded = (result: { readonly loaded: boolean; readonly said: string }): boolean => {
     controls.toast(result.said)
     if (!result.loaded) return false
     history.clear()
@@ -219,5 +235,7 @@ export const createCharter = (
     controls.setSpeed(1)
     return true
   }
+  /** Carries on with the town saved last instead of founding one: says how the load went, and whether there is a town to play. */
+  const carryOn = (): boolean => openLoaded(load())
   return { element: dialog, open: openCharter, close: closeCharter, carryOn }
 }

@@ -83,7 +83,7 @@ const steps = {
   },
   chapel: {
     action: `Xây ${k("chapel")} trên đường giữa khu dân cư.`,
-    why: `Tín ngưỡng là nhu cầu thứ hai. Tu sĩ của ${k("chapel")} mang tín ngưỡng tới các nhà đi qua, đồng thời làm con phố đáng sống hơn.`,
+    why: `Tín ngưỡng là nhu cầu thứ hai. Tu sĩ của ${k("chapel")} mang tín ngưỡng tới các nhà đi qua, và ${k("chapel")} cũng làm con phố quanh đó đáng sống hơn.`,
     goal: `có một ${k("chapel")}`
   },
   wheat: {

@@ -80,7 +80,10 @@ const paths = {
   view: `<path d="M1.5 8s2.5-4.5 6.5-4.5S14.5 8 14.5 8s-2.5 4.5-6.5 4.5S1.5 8 1.5 8z" fill="#f7f8f4"/><circle cx="8" cy="8" r="2.3" fill="#c9d6ee"/>`,
   workers: `<circle cx="8" cy="5" r="2.3" fill="#f5f6f2"/><path d="M5.3 4.5c0-2 1.2-3 2.7-3s2.7 1 2.7 3z" fill="#e3c25a" stroke-width="1"/><path d="M3.5 14c0-3.5 2-5.5 4.5-5.5s4.5 2 4.5 5.5z" fill="#e9c48a"/>`,
   // A globe: the language the town is read in.
-  language: `<circle cx="8" cy="8" r="6" fill="#dce6f5"/><path d="M2 8h12M8 2c-2.2 1.6-3.2 3.6-3.2 6s1 4.4 3.2 6c2.2-1.6 3.2-3.6 3.2-6S10.2 3.6 8 2z" fill="none" stroke-width="1"/><path d="M3 5h10M3 11h10" fill="none" stroke-width="1"/>`
+  language: `<circle cx="8" cy="8" r="6" fill="#dce6f5"/><path d="M2 8h12M8 2c-2.2 1.6-3.2 3.6-3.2 6s1 4.4 3.2 6c2.2-1.6 3.2-3.6 3.2-6S10.2 3.6 8 2z" fill="none" stroke-width="1"/><path d="M3 5h10M3 11h10" fill="none" stroke-width="1"/>`,
+  // Export and import a save file.
+  download: `<path d="M8 2.5v7.5M5 7.5L8 10.5l3-3M2.5 11.5v2h11v-2" fill="none"/>`,
+  upload: `<path d="M8 10.5V3M5 5.5L8 2.5l3 3M2.5 11.5v2h11v-2" fill="none"/>`
 } satisfies Record<IconName, string>
 
 export type { IconName }

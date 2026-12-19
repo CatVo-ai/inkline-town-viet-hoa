@@ -156,10 +156,13 @@ export const page = {
     language: { label: "lingua", tip: "Scegli la lingua in cui si legge il paese" },
     save: { label: "salva", tip: "Salva il paese in questo browser (si salva anche da solo ogni due minuti)" },
     load: { label: "carica", tip: "Carica l'ultimo salvataggio: il tuo o quello automatico, il più recente dei due" },
+    exportFile: { label: "esporta", tip: "Scarica il paese come file di salvataggio (.json)" },
+    importFile: { label: "importa", tip: "Carica un paese da un file di salvataggio (.json)" },
     newTown: { label: "nuovo paese", tip: "Fonda un nuovo paese su una nuova terra" },
     recentre: { label: "ricentra", tip: "Torna all'angolo e al centro di partenza" },
     leave: {
       load: leave("caricare l'ultimo salvataggio?", "Il paese com'è ora viene sostituito dall'ultimo salvataggio (il tuo o quello automatico).", "Salva, poi carica", "Carica senza salvare"),
+      importFile: leave("importare un file di salvataggio?", "Il paese com'è ora viene sostituito dal file scelto.", "Salva, poi importa", "Importa senza salvare"),
       newTown: leave("fondare un nuovo paese?", "Questo paese è perso per sempre, a meno di salvarlo prima.", "Salva, poi scegli una nuova terra", "Scegli una nuova terra senza salvare"),
       stay: "Continua a giocare"
     }
@@ -526,7 +529,9 @@ export const page = {
     start: "Fonda il paese",
     resume: "Riprendi il paese",
     /** The town saved in this browser, by its title, and (when known) how long ago it was saved. */
-    resumeTitle: (title: string, saved: string | null): string => `Riprendi il paese salvato in questo browser: ${title}${saved === null ? "" : `, salvato ${saved}`}`
+    resumeTitle: (title: string, saved: string | null): string => `Riprendi il paese salvato in questo browser: ${title}${saved === null ? "" : `, salvato ${saved}`}`,
+    importFile: "Importa file",
+    importFileTitle: "Carica un paese da un file .json sul tuo dispositivo"
   },
   /** The end of the term. */
   reckoning: {
@@ -610,6 +615,7 @@ export const page = {
   save: {
     notReady: "Non pronto",
     saved: "Salvato",
+    exported: (name: string): string => `Esportato come ${name}`,
     /** A save's title, as it is listed: "terra media e discreta · anno 2 · 23 min di gioco". */
     title: (c: { readonly size: SizeId; readonly land: LandId; readonly year: number; readonly minutes: number }): string =>
       `${landOf(c.size, c.land)} · anno ${c.year} · ${c.minutes} min di gioco`,

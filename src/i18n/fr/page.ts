@@ -166,10 +166,13 @@ export const page = {
     language: { label: "langue", tip: "Choisir la langue du jeu" },
     save: { label: "sauver", tip: "Sauvegarder la ville dans ce navigateur (elle se sauvegarde aussi toute seule toutes les deux minutes)" },
     load: { label: "charger", tip: "Charger la dernière sauvegarde : la vôtre ou l'automatique, la plus récente des deux" },
+    exportFile: { label: "exporter", tip: "Télécharger la ville en fichier de sauvegarde (.json)" },
+    importFile: { label: "importer", tip: "Charger une ville depuis un fichier de sauvegarde (.json)" },
     newTown: { label: "fonder", tip: "Fonder une nouvelle ville sur une nouvelle terre" },
     recentre: { label: "recentrer", tip: "Revenir à l'angle et au centre de départ" },
     leave: {
       load: leave("charger la dernière sauvegarde ?", "La ville telle qu'elle est sera remplacée par la dernière sauvegarde (la vôtre ou l'automatique).", "Sauvegarder, puis charger", "Charger sans sauvegarder"),
+      importFile: leave("importer un fichier de sauvegarde ?", "La ville telle qu'elle est sera remplacée par le fichier choisi.", "Sauvegarder, puis importer", "Importer sans sauvegarder"),
       newTown: leave("fonder une nouvelle ville ?", "Cette ville sera perdue pour de bon, à moins de la sauvegarder d'abord.", "Sauvegarder, puis choisir une terre", "Choisir une terre sans sauvegarder"),
       stay: "Continuer à jouer"
     }
@@ -538,7 +541,9 @@ export const page = {
     start: "Fonder la ville",
     resume: "Reprendre la ville",
     /** The town saved in this browser, by its title, and (when known) how long ago it was saved. */
-    resumeTitle: (title: string, saved: string | null): string => `Reprendre la ville sauvegardée dans ce navigateur : ${title}${saved === null ? "" : `, sauvegardée ${saved}`}`
+    resumeTitle: (title: string, saved: string | null): string => `Reprendre la ville sauvegardée dans ce navigateur : ${title}${saved === null ? "" : `, sauvegardée ${saved}`}`,
+    importFile: "Importer un fichier",
+    importFileTitle: "Charger une ville depuis un fichier .json sur votre appareil"
   },
   /** The end of the term. */
   reckoning: {
@@ -622,6 +627,7 @@ export const page = {
   save: {
     notReady: "Pas prêt",
     saved: "Sauvegardé",
+    exported: (name: string): string => `Exporté sous ${name}`,
     /** A save's title, as it is listed: "terre moyenne et passable · an 2 · 23 min de jeu". */
     title: (c: { readonly size: SizeId; readonly land: LandId; readonly year: number; readonly minutes: number }): string =>
       `${landOf(c.size, c.land)} · an ${c.year} · ${c.minutes} min de jeu`,

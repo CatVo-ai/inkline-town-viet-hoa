@@ -127,10 +127,13 @@ export const page = {
     language: { label: "言語", tip: "町を表示する言語を選ぶ" },
     save: { label: "保存", tip: "このブラウザに町を保存（2分ごとにも自動保存）" },
     load: { label: "読込", tip: "最新のセーブを読み込む：手動と自動保存の新しいほう" },
+    exportFile: { label: "書き出し", tip: "町をセーブファイル（.json）として保存する" },
+    importFile: { label: "読み込み", tip: "端末のセーブファイル（.json）から町を読み込む" },
     newTown: { label: "新規", tip: "新しい土地に新しい町を作る" },
     recentre: { label: "中央へ", tip: "元の角度と中心に戻す" },
     leave: {
       load: leave("最新のセーブを読み込みますか？", "今の町は、最新のセーブ（手動か自動保存）に置き換わります。", "保存してから読み込む", "保存せずに読み込む"),
+      importFile: leave("セーブファイルを読み込みますか？", "今の町は、選んだセーブファイルに置き換わります。", "保存してから読み込む", "保存せずに読み込む"),
       newTown: leave("新しい町を作りますか？", "先に保存しなければ、この町は二度と戻りません。", "保存してから土地を選ぶ", "保存せずに土地を選ぶ"),
       stay: "このまま続ける"
     }
@@ -491,7 +494,9 @@ export const page = {
     start: "新しく始める",
     resume: "保存した町を続ける",
     /** The town saved in this browser, by its title, and (when known) how long ago it was saved. */
-    resumeTitle: (title: string, saved: string | null): string => `このブラウザに保存した町を続ける：${title}${saved === null ? "" : `・保存：${saved}`}`
+    resumeTitle: (title: string, saved: string | null): string => `このブラウザに保存した町を続ける：${title}${saved === null ? "" : `・保存：${saved}`}`,
+    importFile: "ファイルから読込",
+    importFileTitle: "端末の .json セーブファイルから町を読み込む"
   },
   /** The end of the term. */
   reckoning: {
@@ -575,6 +580,7 @@ export const page = {
   save: {
     notReady: "準備中",
     saved: "保存しました",
+    exported: (name: string): string => `${name} を書き出しました`,
     /** A save's title, as it is listed: "中くらいのふつうの土地・2年目・23分経過". */
     title: (c: { readonly size: SizeId; readonly land: LandId; readonly year: number; readonly minutes: number }): string =>
       `${sizeOf[c.size]}${landOf[c.land]}・${c.year}年目・${c.minutes}分経過`,

@@ -42,6 +42,12 @@ export interface Persistence<Camera> {
   readonly save: () => string | null
   /** Loads the latest save: whether it did, and what to tell the mayor either way. */
   readonly load: () => { readonly loaded: boolean; readonly said: string }
+  /** Packs the current town as a downloadable `.json` save file. */
+  readonly exportFile: () =>
+    | { readonly ok: true; readonly name: string; readonly content: string; readonly said: string }
+    | { readonly ok: false; readonly said: string }
+  /** Loads a town from a `.json` save file's text and keeps it in this browser. */
+  readonly importFile: (text: string) => { readonly loaded: boolean; readonly said: string }
   /** The town as a save file (as text), with where the camera stands, to share. */
   readonly shareFile: (camera: Camera) => string
 }
@@ -182,7 +188,7 @@ export const createDomUi = <Camera>(
   const reckoning = createReckoning(t, ui, stats, send, controls)
   const visit = createVisit(t, { ...controls, closeCharter: () => charter.close(), resetPage: () => resetPage() })
   const language = createLanguage(t, options.chooseLanguage ?? (() => null), controls)
-  const charter = createCharter(t, ui, send, () => persistence().load(), history, options.saved ?? null, () => {
+  const charter = createCharter(t, ui, send, () => persistence().load(), (text) => persistence().importFile(text), history, options.saved ?? null, () => {
     if (visit.visiting()) visit.endVisit()
   }, language.button, controls)
   const share = createShare(t, stats, () => ui.speed, visit.visiting, map, (camera) => persistence().shareFile(camera), controls)

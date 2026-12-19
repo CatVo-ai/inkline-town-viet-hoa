@@ -32,7 +32,7 @@ export const kinds = {
     thing(noun("xưởng thợ đá"), "có cần cẩu và lán thợ: tiếp tục khai thác mỏ đá đã cạn ở tốc độ tối đa thay vì 1/3; bụi hơn với nhà lân cận")
   ],
   mine: [thing(noun("mỏ quặng"), "đào quặng từ mỏ quặng gần đó")],
-  fishery: [thing(noun("bến cá"), "đánh bắt cá; cần có mặt nước riêng trong phạm vi hai ô")],
+  fishery: [thing(noun("bến cá"), "đánh bắt cá; đặt trong phạm vi ba ô từ mặt nước hoặc mép biển (biển luôn có cá)")],
   smokehouse: [thing(noun("lò hun khói"), "hun khói cá để bảo quản được suốt mùa đông")],
   sawmill: [thing(noun("xưởng cưa"), "xẻ gỗ thành ván gỗ")],
   smithy: [thing(noun("lò rèn"), "rèn quặng thành dụng cụ")],

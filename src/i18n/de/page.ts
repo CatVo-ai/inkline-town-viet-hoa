@@ -157,10 +157,13 @@ export const page = {
     language: { label: "Sprache", tip: "Wähle die Sprache, in der der Ort zu lesen ist" },
     save: { label: "Speichern", tip: "Speichere den Ort in diesem Browser (er speichert sich auch alle zwei Minuten selbst)" },
     load: { label: "Laden", tip: "Lade den neuesten Spielstand: deinen oder den automatischen, je nachdem, welcher neuer ist" },
+    exportFile: { label: "Exportieren", tip: "Lade den Ort als Speicherdatei (.json) herunter" },
+    importFile: { label: "Importieren", tip: "Lade einen Ort aus einer Speicherdatei (.json)" },
     newTown: { label: "Neuer Ort", tip: "Gründe einen neuen Ort auf neuem Land" },
     recentre: { label: "Zentrieren", tip: "Zurück zum ursprünglichen Winkel und zur Mitte" },
     leave: {
       load: leave("den neuesten Spielstand laden?", "Der Ort, wie er jetzt ist, wird durch den neuesten Spielstand ersetzt (deinen oder den automatischen).", "Speichern, dann laden", "Laden ohne Speichern"),
+      importFile: leave("eine Speicherdatei importieren?", "Der Ort, wie er jetzt ist, wird durch die gewählte Speicherdatei ersetzt.", "Speichern, dann importieren", "Importieren ohne Speichern"),
       newTown: leave("einen neuen Ort gründen?", "Dieser Ort ist für immer verloren, wenn er nicht vorher gespeichert wird.", "Speichern, dann neues Land wählen", "Neues Land ohne Speichern wählen"),
       stay: "Weiterspielen"
     }
@@ -527,7 +530,9 @@ export const page = {
     start: "Neu beginnen",
     resume: "Weiterspielen",
     /** The town saved in this browser, by its title, and (when known) how long ago it was saved. */
-    resumeTitle: (title: string, saved: string | null): string => `Spiele mit dem Ort weiter, der in diesem Browser gespeichert ist: ${title}${saved === null ? "" : `, gespeichert ${saved}`}`
+    resumeTitle: (title: string, saved: string | null): string => `Spiele mit dem Ort weiter, der in diesem Browser gespeichert ist: ${title}${saved === null ? "" : `, gespeichert ${saved}`}`,
+    importFile: "Datei importieren",
+    importFileTitle: "Lade einen Ort aus einer .json-Speicherdatei auf deinem Gerät"
   },
   /** The end of the term. */
   reckoning: {
@@ -611,6 +616,7 @@ export const page = {
   save: {
     notReady: "Nicht bereit",
     saved: "Gespeichert",
+    exported: (name: string): string => `Exportiert als ${name}`,
     /** A save's title, as it is listed: "mittelgroßes, ordentliches Land · Jahr 2 · 23 min gespielt". */
     title: (c: { readonly size: SizeId; readonly land: LandId; readonly year: number; readonly minutes: number }): string =>
       `${landOf(c.size, c.land)} · Jahr ${c.year} · ${c.minutes} min gespielt`,

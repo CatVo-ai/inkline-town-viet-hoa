@@ -128,10 +128,13 @@ export const page = {
     language: { label: "语言", tip: "选择城镇显示的语言" },
     save: { label: "保存", tip: "将城镇保存到此浏览器（每两分钟自动保存）" },
     load: { label: "读取", tip: "读取最新的手动或自动存档" },
+    exportFile: { label: "导出", tip: "将城镇导出为存档文件（.json）以迁移到其他设备" },
+    importFile: { label: "导入", tip: "从设备上的存档文件（.json）加载城镇" },
     newTown: { label: "新城镇", tip: "在新地图上建立城镇" },
     recentre: { label: "重置镜头", tip: "恢复初始角度和中心" },
     leave: {
       load: leave("读取最新存档？", "当前城镇将被最新的手动或自动存档替换。", "保存后读取", "不保存，直接读取"),
+      importFile: leave("导入存档文件？", "当前城镇将被所选存档文件替换。", "保存后导入", "不保存，直接导入"),
       newTown: leave("建立新城镇？", "除非先保存，否则当前城镇将永久丢失。", "保存后选择新地图", "不保存，直接选择新地图"),
       stay: "继续游戏"
     }
@@ -492,7 +495,9 @@ export const page = {
     start: "新建城镇",
     resume: "继续存档",
     /** The town saved in this browser, by its title, and (when known) how long ago it was saved. */
-    resumeTitle: (title: string, saved: string | null): string => `继续此浏览器中的存档：${title}${saved === null ? "" : `，${saved}保存`}`
+    resumeTitle: (title: string, saved: string | null): string => `继续此浏览器中的存档：${title}${saved === null ? "" : `，${saved}保存`}`,
+    importFile: "导入存档",
+    importFileTitle: "从设备上的 .json 存档文件加载城镇"
   },
   /** The end of the term. */
   reckoning: {
@@ -576,6 +581,7 @@ export const page = {
   save: {
     notReady: "尚未就绪",
     saved: "已保存",
+    exported: (name: string): string => `已导出 ${name}`,
     /** A save's title, as it is listed: "中型地图，资源适中 · 第 2 年 · 已进行 23 分钟". */
     title: (c: { readonly size: SizeId; readonly land: LandId; readonly year: number; readonly minutes: number }): string =>
       `${landOf(c.size, c.land)} · 第 ${c.year} 年 · 已进行 ${c.minutes} 分钟`,

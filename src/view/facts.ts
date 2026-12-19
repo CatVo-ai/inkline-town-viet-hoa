@@ -104,8 +104,11 @@ export const problemOf = (kind: Kind, status: StatusValue, growing = false, crew
 export const growingNear = (grid: GridValue, tile: TileLike, kind: Kind, rocks: ReadonlyMap<number, { readonly ore: boolean }>): boolean => {
   const g = kind.gathers
   if (!g) return false
-  // Water in reach, fished out: it rests, and gives again.
-  if (g.source === "water") return around(tile, g.radius).some((c) => useAt(grid, c.x, c.y) === "water")
+  // Water in reach (lake or open sea): inland lakes rest between catches; open sea always has fish.
+  if (g.source === "water") return around(tile, g.radius).some((c) => {
+    const use = useAt(grid, c.x, c.y)
+    return use === "water" || use === "void"
+  })
   if (g.source === "stone" || g.source === "ore") return around(tile, g.radius).some((c) => rocks.get(key(c.x, c.y))?.ore === (g.source === "ore"))
   return around(tile, g.radius).some((c) => useAt(grid, c.x, c.y) === g.source)
 }

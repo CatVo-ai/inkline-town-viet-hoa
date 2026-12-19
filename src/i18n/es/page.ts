@@ -151,10 +151,13 @@ export const page = {
     language: { label: "idioma", tip: "Elige el idioma en el que se lee el pueblo" },
     save: { label: "guardar", tip: "Guarda el pueblo en este navegador (también se guarda solo cada dos minutos)" },
     load: { label: "cargar", tip: "Carga la última partida guardada: la tuya o la automática, la que sea más reciente" },
+    exportFile: { label: "exportar", tip: "Descarga el pueblo como archivo de guardado (.json)" },
+    importFile: { label: "importar", tip: "Carga un pueblo desde un archivo de guardado (.json)" },
     newTown: { label: "pueblo nuevo", tip: "Funda un pueblo nuevo en una tierra nueva" },
     recentre: { label: "centrar", tip: "Vuelve al ángulo y al centro del principio" },
     leave: {
       load: leave("¿cargar la última partida guardada?", "El pueblo tal como está ahora se sustituye por la última partida guardada (la tuya o la automática).", "Guardar y luego cargar", "Cargar sin guardar"),
+      importFile: leave("¿importar un archivo de guardado?", "El pueblo tal como está ahora se sustituye por el archivo elegido.", "Guardar y luego importar", "Importar sin guardar"),
       newTown: leave("¿fundar un pueblo nuevo?", "Este pueblo se pierde para siempre si no se guarda antes.", "Guardar y luego elegir tierra nueva", "Elegir tierra nueva sin guardar"),
       stay: "Seguir jugando"
     }
@@ -522,7 +525,9 @@ export const page = {
     start: "Nueva partida",
     resume: "Continuar partida",
     /** The town saved in this browser, by its title, and (when known) how long ago it was saved. */
-    resumeTitle: (title: string, saved: string | null): string => `Sigue con el pueblo guardado en este navegador: ${title}${saved === null ? "" : `, guardado ${saved}`}`
+    resumeTitle: (title: string, saved: string | null): string => `Sigue con el pueblo guardado en este navegador: ${title}${saved === null ? "" : `, guardado ${saved}`}`,
+    importFile: "Importar archivo",
+    importFileTitle: "Carga un pueblo desde un archivo .json en tu dispositivo"
   },
   /** The end of the term. */
   reckoning: {
@@ -606,6 +611,7 @@ export const page = {
   save: {
     notReady: "Aún no está listo",
     saved: "Guardado",
+    exported: (name: string): string => `Exportado como ${name}`,
     /** A save's title, as it is listed: "tierra mediana y regular · año 2 · 23 min de juego". */
     title: (c: { readonly size: SizeId; readonly land: LandId; readonly year: number; readonly minutes: number }): string =>
       `${landOf(c.size, c.land)} · año ${c.year} · ${c.minutes} min de juego`,

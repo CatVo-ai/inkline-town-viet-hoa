@@ -79,6 +79,8 @@ export const Work = Game.System(
     const gather = (source: "tree" | "stone" | "ore" | "field" | "water", tile: { x: number; y: number; size: number }, radius: number, deep = false): boolean => {
       for (const c of around(tile, radius)) {
         const use = useAt(grid, c.x, c.y)
+        // Open sea beyond the coast ("void") always has fish and never rests.
+        if (source === "water" && use === "void") return true
         const id = ownerAt(grid, c.x, c.y)
         if (used.has(id) || !isEntity(id)) continue
         if (source === "water" && use === "water") {
